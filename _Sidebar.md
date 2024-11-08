@@ -4,3 +4,4 @@
 * [Shows Page](Shows-Page)
 * [Show/id Page](Shows-id)
 * [Shows/id/season Page](Shows-id-season)
+* [Audio bar](music-bar)
