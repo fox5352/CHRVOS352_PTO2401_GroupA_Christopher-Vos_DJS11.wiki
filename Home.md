@@ -1,4 +1,4 @@
-# Welcome to the Spotify Podcast App
+# Welcome to the spofify Podcast App
 
 ## [Link to Deployed Site](https://spofifyapp.netlify.app/)
 
