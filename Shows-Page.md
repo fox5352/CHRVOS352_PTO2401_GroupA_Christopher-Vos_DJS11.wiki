@@ -17,3 +17,6 @@ The search bar is used to search through the data using fuzzy searching by title
 Below that, there is a collection of genre tags that users can filter shows by clicking them.
 
 And at the bottom of each page, there are navigation buttons to move between pages.
+
+----
+# [Next](Shows-Page-filer-logic-snip‐its)
