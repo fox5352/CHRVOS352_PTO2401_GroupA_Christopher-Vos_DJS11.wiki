@@ -1,0 +1,1 @@
+we break the data manage ment int to a few stages first we get the data
