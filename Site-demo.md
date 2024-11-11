@@ -23,3 +23,6 @@ In the `RootLayout`, we have the:
 # Home Page
 
 On the home page, you will find a carousel featuring a small selection of the latest shows in a preview format. The carousel includes basic functionality, such as next and previous buttons, along with links to each show. Below the carousel, there are three preview cards showcasing the latest updated shows.
+
+----
+# [Next](Shows-Page)
