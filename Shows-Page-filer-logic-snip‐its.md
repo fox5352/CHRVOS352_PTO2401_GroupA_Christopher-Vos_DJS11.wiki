@@ -144,42 +144,95 @@ useEffect(() => {
   filterPreviewData()
 }, [filterPreviewData])
 ```
-## now we need to aply the order funcnality
+## Now we need to aply the order funcnality
 
-```
+```typescript
 const filterOrder = (order: string, preview: Preview[]): Preview[] => {
-    const sortedPreviews = [...preview] // Create a copy to avoid mutating the original array
+  const sortedPreviews = [...preview] // Create a copy to avoid mutating the original array
 
-    switch (order) {
-      case 'a-z':
-        // Sort alphabetically by title in ascending order (A-Z)
-        return sortedPreviews.sort((a, b) => a.title.localeCompare(b.title))
+  switch (order) {
+    case 'a-z':
+      // Sort alphabetically by title in ascending order (A-Z)
+      return sortedPreviews.sort((a, b) => a.title.localeCompare(b.title))
 
-      case 'z-a':
-        // Sort alphabetically by title in descending order (Z-A)
-        return sortedPreviews.sort((a, b) => b.title.localeCompare(a.title))
+    case 'z-a':
+      // Sort alphabetically by title in descending order (Z-A)
+      return sortedPreviews.sort((a, b) => b.title.localeCompare(a.title))
 
-      case 'asc':
-        // Sort by 'updated' date in ascending order (oldest to newest)
-        return sortedPreviews.sort(
-          (a, b) =>
-            new Date(a.updated).getTime() - new Date(b.updated).getTime()
-        )
+    case 'asc':
+      // Sort by 'updated' date in ascending order (oldest to newest)
+      return sortedPreviews.sort(
+        (a, b) => new Date(a.updated).getTime() - new Date(b.updated).getTime()
+      )
 
-      case 'dsc':
-        // Sort by 'updated' date in descending order (newest to oldest)
-        return sortedPreviews.sort(
-          (a, b) =>
-            new Date(b.updated).getTime() - new Date(a.updated).getTime()
-        )
+    case 'dsc':
+      // Sort by 'updated' date in descending order (newest to oldest)
+      return sortedPreviews.sort(
+        (a, b) => new Date(b.updated).getTime() - new Date(a.updated).getTime()
+      )
 
-      default:
-        // Return the original order if no valid sorting order is specified
-        return sortedPreviews
-    }
+    default:
+      // Return the original order if no valid sorting order is specified
+      return sortedPreviews
   }
+}
 
 useEffect(() => {
-    if (!previewCards) return
-    setPreviewCards(filterOrder(order, previewCards))
-  }, [order])
+  if (!previewCards) return
+  setPreviewCards(filterOrder(order, previewCards))
+}, [order])
+```
+
+## I also aply the `filterOrder` function on the mapping funcoin on the inital load to
+
+```typescript
+/**
+ * Returns a slice of preview cards for the current page
+ */
+const getCurrentPageCards = () => {
+  if (previewCards) {
+    const startIndex = currentPage * ITEMS_PER_PAGE
+    const endIndex = Math.min(
+      startIndex + ITEMS_PER_PAGE,
+      previewCards.length
+    )
+    return filterOrder(order, previewCards)
+      .slice(startIndex, endIndex)
+      .map((preview) => <Card key={Number(preview.id)} {...preview} />)
+  }
+}
+```
+
+## Then comes the page render states
+
+```typescript
+// ----------------------------------------------- page states -----------------------------------------------
+if (error) {
+  return (
+    <ErrorMessage
+      className={error.color}
+      message={error.message}
+      size="text-3xl"
+    />
+  )
+}
+
+if (isLoading) {
+  return (
+    <div className="w-screen h-screen flex justify-center items-center overflow-hidden">
+      <Loading className="text-7xl h-full w-1/2 max-w-xs" />
+    </div>
+  )
+}
+
+return (
+  <div className="flex flex-col w-full justify-center items-center">
+    <SearchBar />
+    <PreviewFilterBar genres={availableGenres || []} />
+    <div className="w-full flex flex-wrap justify-evenly gap-4 overflow-auto p-1">
+      {previewCards && getCurrentPageCards()}
+    </div>
+    <PageNavButtons currentPage={currentPage} />
+  </div>
+)
+```
