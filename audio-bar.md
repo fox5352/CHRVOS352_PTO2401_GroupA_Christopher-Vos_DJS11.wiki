@@ -1,6 +1,6 @@
-# Music Bar
+# Audio Bar
 
-The music bar provides audio controls once a season is loaded. It includes:
+The audio bar provides audio controls once a season is loaded. It includes:
 
 - **Episode Selector**: A dropdown menu allows you to navigate between episodes.
 - **Audio Controls**: Basic controls include previous, next, pause, and seek.
