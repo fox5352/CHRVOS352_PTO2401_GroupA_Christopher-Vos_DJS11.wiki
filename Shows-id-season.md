@@ -13,4 +13,4 @@ In the season view of a specific show, you'll find the **season title**, **seaso
 ### Episode Progress
 - The episode button will be highlighted when revisiting the season if the user has fully listened to the episode audio previously.
 
-# [Next](music-bar)
+# [Next](audio-bar)
