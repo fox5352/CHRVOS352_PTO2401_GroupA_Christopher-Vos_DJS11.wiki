@@ -10,3 +10,6 @@ On the show detail page, we extract the `id` from the URL parameters to fetch th
 
 ### Dynamic Content
 Below the header is a dynamic section of the view. The default index view displays a list of seasons, where each season is shown as a card containing information like the season title, number of episodes, and season number. To navigate to a specific season, simply click on the corresponding card.
+
+---
+# [Next](Shows-id-season)
